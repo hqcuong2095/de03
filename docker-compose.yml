@@ -20,7 +20,7 @@ services:
     container_name: de03-aspnet-mvc
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8088:8080"
     environment:
       ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=banhang;Username=postgres;Password=postgrespassword"
     depends_on:

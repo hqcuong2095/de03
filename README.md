@@ -57,10 +57,10 @@ Mở trình duyệt theo địa chỉ `http://localhost:...` hiển thị trên 
     docker pull huynhcuong05/de03-shoppingweb:1.0
     # Tải image đã phân phối từ Docker Hub về máy local
 
-    docker run -d --name de03-mvc-test -p 8080:8080 huynhcuong05/de03-shoppingweb:1.0
-    # Chạy container ở chế độ nền (-d), đặt tên de03-mvc-test và ánh xạ cổng 8080 máy thật vào 8080 container
+    docker run -d --name de03-mvc-test -p 8088:8080 huynhcuong05/de03-shoppingweb:1.0
+    # Chạy container ở chế độ nền (-d), đặt tên de03-mvc-test và ánh xạ cổng 8088 máy thật vào 8080 container
 
-Truy cập `http://localhost:8080` để kiểm tra. Khi test xong, xóa container để nhả cổng 8080:
+Truy cập `http://localhost:8088` để kiểm tra. Khi test xong, xóa container để nhả cổng 8088:
 
     docker rm -f de03-mvc-test
     # Dừng và xóa container test de03-mvc-test
@@ -76,7 +76,7 @@ Truy cập `http://localhost:8080` để kiểm tra. Khi test xong, xóa contain
     docker volume ls
     # Kiểm tra named volume de03_pgdata đã được tạo để lưu trữ dữ liệu PostgreSQL
 
-Truy cập `http://localhost:8080` (hiển thị nhãn `Database: PostgreSQL`).
+Truy cập `http://localhost:8088` (hiển thị nhãn `Database: PostgreSQL`).
 
 Kiểm tra dữ liệu được lưu bền vững (persist) sau khi thêm dữ liệu mới:
 
@@ -84,4 +84,4 @@ Kiểm tra dữ liệu được lưu bền vững (persist) sau khi thêm dữ l
     # Tắt và xóa container + network (không dùng -v để giữ nguyên named volume pgdata)
 
     docker compose up -d
-    # Khởi động lại hệ thống; mở lại http://localhost:8080 dữ liệu vừa thêm vẫn còn nguyên
+    # Khởi động lại hệ thống; mở lại http://localhost:8088 dữ liệu vừa thêm vẫn còn nguyên
