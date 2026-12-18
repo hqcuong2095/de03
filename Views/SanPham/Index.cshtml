@@ -4,9 +4,10 @@
 }
 
 <h1>Danh sách sản phẩm</h1>
-<p>
+<div class="d-flex justify-content-between align-items-center mb-3">
     <span class="badge bg-success">Database: @ViewBag.DbMode</span>
-</p>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm mới</a>
+</div>
 
 <table class="table table-bordered table-striped">
     <thead>
@@ -15,6 +16,7 @@
             <th>Tên sản phẩm</th>
             <th>Giá</th>
             <th>Danh mục</th>
+            <th>Hành động</th>
         </tr>
     </thead>
     <tbody>
@@ -25,6 +27,11 @@
                 <td>@item.Ten</td>
                 <td>@(item.Gia?.ToString("N0") ?? "0") đ</td>
                 <td>@item.DanhMuc?.Ten</td>
+                <td>
+                    <form asp-action="Delete" asp-route-id="@item.Ma" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>
