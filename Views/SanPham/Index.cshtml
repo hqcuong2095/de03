@@ -1,0 +1,31 @@
+@model IEnumerable<ShoppingWeb.Models.SanPham>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<h1>Danh sách sản phẩm</h1>
+<p>
+    <span class="badge bg-success">Database: @ViewBag.DbMode</span>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Danh mục</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Ma</td>
+                <td>@item.Ten</td>
+                <td>@(item.Gia?.ToString("N0") ?? "0") đ</td>
+                <td>@item.DanhMuc?.Ten</td>
+            </tr>
+        }
+    </tbody>
+</table>
